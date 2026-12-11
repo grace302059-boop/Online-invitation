@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Naveen & Preethi — 9th May 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Luxury Wedding Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDF9F0',
+                        parchment: '#F7EFE1',
+                        gold: {
+                            light: '#DFC388',
+                            DEFAULT: '#B68D40',
+                            dark: '#8C6623',
+                            foil: '#C59B27'
+                        },
+                        blush: '#E8C5BE',
+                        sage: '#7A8E7B',
+                        charcoal: '#2D2926'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Parchment Texture & Animations */
+        body {
+            background: radial-gradient(circle at center, #EFE2C6 0%, #DFCCA5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2D2926;
+        }
+
+        .parchment-card {
+            background-color: #FDF9F0;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(232, 197, 190, 0.25) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(223, 195, 136, 0.28) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(255, 255, 255, 0.6) 0px, transparent 80%);
+            box-shadow: 0 25px 60px -15px rgba(92, 67, 24, 0.3), 0 0 0 1px rgba(182, 141, 64, 0.25);
+        }
+
+        /* Gold Foil Shimmer Effect */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #8C6623 0%, #C59B27 30%, #E7CE8A 50%, #B68D40 75%, #8C6623 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        .gold-foil-bg {
+            background: linear-gradient(135deg, #B68D40 0%, #DFC388 50%, #9E762D 100%);
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Ornate Double Gold Border */
+        .double-gold-frame {
+            position: relative;
+            border: 1.5px solid rgba(182, 141, 64, 0.55);
+        }
+        .double-gold-frame::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(182, 141, 64, 0.35);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* Floating Petals Canvas */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Smooth Page Transition & Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse Ring for Photo Frame */
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: slowRotate 45s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7EFE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C59B27;
+            border-radius: 999px;
+        }
+
+        /* Envelope Seal Animation */
+        @keyframes floatSeal {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.03); }
+        }
+        .seal-float {
+            animation: floatSeal 3s ease-in-out infinite;
+        }
+
+        /* Tab / Page Switcher Transition */
+        .page-panel {
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page-hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.98);
+        }
+        .page-active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold-light selection:text-charcoal">
+
+    <!-- Floating Golden & Blush Petals Canvas -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Interactive Envelope Splash Overlay (Click to Open Invitation) -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#241B12]/90 backdrop-blur-md transition-opacity duration-700">
+        <div class="parchment-card double-gold-frame rounded-2xl max-w-md w-full p-8 text-center relative overflow-hidden">
+            <!-- Corner Floral SVG -->
+            <svg class="w-24 h-24 absolute top-0 left-0 text-gold opacity-40 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5,5 Q45,5 45,45 Q5,45 5,5 Z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M12,12 C35,12 65,20 80,5 M12,12 C12,35 20,65 5,80" stroke="currentColor" stroke-width="1"/>
+                <circle cx="22" cy="22" r="4" fill="#E8C5BE"/>
+            </svg>
+            <svg class="w-24 h-24 absolute bottom-0 right-0 text-gold opacity-40 rotate-180 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                <path d="M5,5 Q45,5 45,45 Q5,45 5,5 Z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M12,12 C35,12 65,20 80,5 M12,12 C12,35 20,65 5,80" stroke="currentColor" stroke-width="1"/>
+                <circle cx="22" cy="22" r="4" fill="#E8C5BE"/>
+            </svg>
+
+            <p class="font-cinzel text-xs tracking-[0.3em] uppercase text-gold-dark mb-2">Together With Their Families</p>
+            <h1 class="font-script text-5xl sm:text-6xl gold-foil-text py-2">Naveen & Preethi</h1>
+            <p class="font-serif italic text-lg text-charcoal/80 mt-1">Sunday, 9th May 2027</p>
+
+            <div class="my-8 flex justify-center">
+                <button onclick="openInvitation()" class="seal-float group relative w-28 h-28 rounded-full gold-foil-bg shadow-xl flex flex-col items-center justify-center text-white border-4 border-[#FDF9F0] cursor-pointer focus:outline-none">
+                    <span class="font-cinzel text-xl font-bold tracking-wider">N & P</span>
+                    <span class="text-[10px] uppercase tracking-widest mt-1 opacity-90 group-hover:scale-105 transition">Tap to Open</span>
+                </button>
+            </div>
+
+            <p class="font-serif text-sm text-charcoal/70">Tap the golden wax seal to open your personal wedding invitation</p>
+        </div>
+    </div>
+
+    <!-- Floating Top Controls (Music & Share) -->
+    <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+        <button id="music-toggle" onclick="toggleMusic()" title="Toggle Wedding Chime Melody" class="w-10 h-10 rounded-full bg-ivory/90 backdrop-blur border border-gold/40 text-gold-dark shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition">
+            <i id="music-icon" class="fa-solid fa-volume-xmark text-sm"></i>
+        </button>
+        <button onclick="shareInvitation()" title="Share Invitation" class="px-3.5 h-10 rounded-full bg-ivory/90 backdrop-blur border border-gold/40 text-gold-dark shadow-md flex items-center gap-2 text-xs font-medium hover:bg-gold hover:text-white transition">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span class="hidden sm:inline">Share</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 pb-28">
+
+        <!-- Interactive Page Switcher Pill Bar (Front Page / Second Page / Both) -->
+        <div class="flex justify-center mb-6 sticky top-3 z-20">
+            <div class="inline-flex bg-ivory/95 backdrop-blur-md p-1.5 rounded-full shadow-lg border border-gold/40 gap-1">
+                <button onclick="switchView('front')" id="btn-front" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-cinzel font-semibold tracking-wider transition-all bg-gold text-white shadow">
+                    1. Front Cover
+                </button>
+                <button onclick="switchView('details')" id="btn-details" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-cinzel font-semibold tracking-wider transition-all text-gold-dark hover:bg-parchment">
+                    2. Details & Map
+                </button>
+                <button onclick="switchView('all')" id="btn-all" class="hidden md:inline-block px-4 py-2 rounded-full text-xs sm:text-sm font-cinzel font-semibold tracking-wider transition-all text-gold-dark hover:bg-parchment">
+                    Full Spread
+                </button>
+            </div>
+        </div>
+
+        <!-- Spread Wrapper -->
+        <div id="cards-spread" class="grid grid-cols-1 gap-8 items-stretch">
+
+            <!-- ========================================================= -->
+            <!-- PAGE 1: FRONT COVER CARD                                  -->
+            <!-- ========================================================= -->
+            <section id="page-front" class="page-panel page-active parchment-card double-gold-frame rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+                
+                <!-- Decorative Corner Florals (SVG) -->
+                <div class="absolute top-0 left-0 w-32 sm:w-44 h-32 sm:h-44 pointer-events-none opacity-85">
+                    <svg viewBox="0 0 200 200" fill="none">
+                        <path d="M10 10 C60 10, 120 20, 170 5" stroke="#B68D40" stroke-width="1.5"/>
+                        <path d="M10 10 C10 60, 20 120, 5 170" stroke="#B68D40" stroke-width="1.5"/>
+                        <!-- Eucalyptus Leaves -->
+                        <ellipse cx="45" cy="28" rx="16" ry="8" transform="rotate(-25 45 28)" fill="#8FA38E" opacity="0.75"/>
+                        <ellipse cx="78" cy="20" rx="14" ry="7" transform="rotate(-15 78 20)" fill="#7A8E7B" opacity="0.7"/>
+                        <ellipse cx="26" cy="55" rx="16" ry="8" transform="rotate(65 26 55)" fill="#8FA38E" opacity="0.75"/>
+                        <ellipse cx="18" cy="90" rx="14" ry="7" transform="rotate(75 18 90)" fill="#7A8E7B" opacity="0.7"/>
+                        <!-- Blush Flower -->
+                        <circle cx="34" cy="34" r="16" fill="#F2D7D0"/>
+                        <circle cx="34" cy="34" r="10" fill="#E5B9AF"/>
+                        <circle cx="34" cy="34" r="4" fill="#C59B27"/>
+                    </svg>
+                </div>
+
+                <div class="absolute bottom-0 right-0 w-32 sm:w-44 h-32 sm:h-44 pointer-events-none opacity-85 rotate-180">
+                    <svg viewBox="0 0 200 200" fill="none">
+                        <path d="M10 10 C60 10, 120 20, 170 5" stroke="#B68D40" stroke-width="1.5"/>
+                        <path d="M10 10 C10 60, 20 120, 5 170" stroke="#B68D40" stroke-width="1.5"/>
+                        <ellipse cx="45" cy="28" rx="16" ry="8" transform="rotate(-25 45 28)" fill="#8FA38E" opacity="0.75"/>
+                        <ellipse cx="78" cy="20" rx="14" ry="7" transform="rotate(-15 78 20)" fill="#7A8E7B" opacity="0.7"/>
+                        <ellipse cx="26" cy="55" rx="16" ry="8" transform="rotate(65 26 55)" fill="#8FA38E" opacity="0.75"/>
+                        <circle cx="34" cy="34" r="16" fill="#F2D7D0"/>
+                        <circle cx="34" cy="34" r="10" fill="#E5B9AF"/>
+                        <circle cx="34" cy="34" r="4" fill="#C59B27"/>
+                    </svg>
+                </div>
+
+                <!-- Top Cross & Title -->
+                <div class="relative z-10 pt-2">
+                    <div class="inline-flex items-center justify-center w-8 h-8 text-gold mb-2">
+                        <i class="fa-solid fa-cross text-lg"></i>
+                    </div>
+                    <h2 class="font-script text-4xl sm:text-5xl md:text-6xl gold-foil-text tracking-wide">Wedding Invitation</h2>
+                    
+                    <!-- Scripture Quote -->
+                    <blockquote class="max-w-md mx-auto mt-3 px-4">
+                        <p class="font-serif italic text-lg sm:text-xl text-charcoal/90 leading-relaxed">
+                            “I have found the one whom my soul loves”
+                        </p>
+                        <footer class="font-cinzel text-xs tracking-[0.22em] text-gold-dark mt-1 uppercase">
+                            — Song of Solomon 3:4
+                        </footer>
+                    </blockquote>
+                </div>
+
+                <!-- Ornate Gold Circular Couple Photo Frame -->
+                <div class="relative my-7 sm:my-9 flex flex-col items-center justify-center">
+                    <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                        <!-- Rotating Outer Filigree Ring -->
+                        <svg class="absolute inset-0 w-full h-full spin-slow text-gold pointer-events-none" viewBox="0 0 260 260" fill="none">
+                            <circle cx="130" cy="130" r="122" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4"/>
+                            <circle cx="130" cy="130" r="115" stroke="currentColor" stroke-width="1.5"/>
+                            <!-- Floral Accents on Ring -->
+                            <circle cx="130" cy="8" r="4" fill="#C59B27"/>
+                            <circle cx="130" cy="252" r="4" fill="#C59B27"/>
+                            <circle cx="8" cy="130" r="4" fill="#C59B27"/>
+                            <circle cx="252" cy="130" r="4" fill="#C59B27"/>
+                        </svg>
+
+                        <!-- Couple Photo Container -->
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-gold shadow-xl bg-parchment relative group">
+                            <img id="couple-photo" 
+                                 src="52209.jpg" 
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';"
+                                 alt="Naveen N. J. & R. Preethi Vinitha" 
+                                 class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                            
+                            <!-- Subtle Photo Upload Option for User Convenience -->
+                            <label for="photo-upload" class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs cursor-pointer p-2">
+                                <i class="fa-solid fa-camera text-base mb-1"></i>
+                                <span>Change Couple Photo</span>
+                            </label>
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="previewCouplePhoto(event)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Couple Names -->
+                <div class="relative z-10">
+                    <h1 class="font-script text-5xl sm:text-6xl md:text-7xl gold-foil-text leading-tight">
+                        Naveen & Preethi
+                    </h1>
+                    <div class="flex items-center justify-center gap-3 sm:gap-5 mt-1 font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-wide">
+                        <span>Naveen N. J.</span>
+                        <span class="text-gold font-script text-2xl">&amp;</span>
+                        <span>R. Preethi Vinitha</span>
+                    </div>
+
+                    <!-- Decorative Heart Divider -->
+                    <div class="flex items-center justify-center gap-3 my-4">
+                        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+                        <i class="fa-regular fa-heart text-gold text-sm"></i>
+                        <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+                    </div>
+
+                    <!-- Wedding Date -->
+                    <p class="font-cinzel text-lg sm:text-2xl font-bold tracking-[0.2em] text-charcoal">
+                        SUNDAY, 9<sup class="text-xs">TH</sup> MAY 2027
+                    </p>
+
+                    <!-- Live Countdown Timer -->
+                    <div class="mt-5 max-w-md mx-auto">
+                        <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                            <div class="bg-parchment/90 border border-gold/35 rounded-xl py-2.5 px-1 shadow-sm">
+                                <span id="cd-days" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-dark">000</span>
+                                <span class="text-[10px] uppercase tracking-widest text-charcoal/70">Days</span>
+                            </div>
+                            <div class="bg-parchment/90 border border-gold/35 rounded-xl py-2.5 px-1 shadow-sm">
+                                <span id="cd-hours" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-dark">00</span>
+                                <span class="text-[10px] uppercase tracking-widest text-charcoal/70">Hours</span>
+                            </div>
+                            <div class="bg-parchment/90 border border-gold/35 rounded-xl py-2.5 px-1 shadow-sm">
+                                <span id="cd-mins" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-dark">00</span>
+                                <span class="text-[10px] uppercase tracking-widest text-charcoal/70">Mins</span>
+                            </div>
+                            <div class="bg-parchment/90 border border-gold/35 rounded-xl py-2.5 px-1 shadow-sm">
+                                <span id="cd-secs" class="block font-cinzel text-xl sm:text-2xl font-bold text-gold-dark">00</span>
+                                <span class="text-[10px] uppercase tracking-widest text-charcoal/70">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="font-serif italic text-base sm:text-lg text-charcoal/85 mt-5 max-w-md mx-auto">
+                        Together with our families, we cordially invite you to share in our joy.
+                    </p>
+
+                    <!-- Next Page Button (Mobile Friendly) -->
+                    <div class="mt-6">
+                        <button onclick="switchView('details')" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full gold-foil-bg text-white font-cinzel text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition">
+                            <span>View Ceremony & Locations</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- PAGE 2: CELEBRATION DETAILS, VENUES & INTERACTIVE MAPS    -->
+            <!-- ========================================================= -->
+            <section id="page-details" class="page-panel page-hidden parchment-card double-gold-frame rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+                
+                <!-- Header -->
+                <div class="text-center mb-7">
+                    <p class="font-cinzel text-xs tracking-[0.28em] uppercase text-gold-dark mb-1">With the Blessings of the Almighty</p>
+                    <h2 class="font-script text-4xl sm:text-5xl md:text-6xl gold-foil-text">Celebration of Holy Matrimony</h2>
+                </div>
+
+                <!-- Groom & Bride Family Details Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-7">
+                    <!-- Groom Box -->
+                    <div class="bg-parchment/75 border border-gold/40 rounded-2xl p-5 text-center relative shadow-sm hover:border-gold transition">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark font-cinzel text-[11px] font-bold tracking-[0.2em] uppercase mb-2">
+                            Groom
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Naveen N. J.</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-charcoal/80 mt-0.5">
+                            S/o late Johnson &amp; late Grateena
+                        </p>
+                        <div class="w-12 h-[1px] bg-gold/50 mx-auto my-2.5"></div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                            Nedumpillychal House,<br>
+                            Peechingachira - Kollampady Road, Kaninadu,<br>
+                            Opp. Ayyankuzhi Temple, Kaninadu P.O.
+                        </p>
+                    </div>
+
+                    <!-- Bride Box -->
+                    <div class="bg-parchment/75 border border-gold/40 rounded-2xl p-5 text-center relative shadow-sm hover:border-gold transition">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold-dark font-cinzel text-[11px] font-bold tracking-[0.2em] uppercase mb-2">
+                            Bride
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">R. Preethi Vinitha</h3>
+                        <p class="font-serif italic text-sm sm:text-base text-charcoal/80 mt-0.5">
+                            D/o Mrs. Anne Rajan &amp; late Irudaya Rajan
+                        </p>
+                        <div class="w-12 h-[1px] bg-gold/50 mx-auto my-2.5"></div>
+                        <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+                            9/250 'B' Type, 48th Street, Sidco Nagar,<br>
+                            Villivakkam, Chennai - 600049,<br>
+                            Tamil Nadu
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Formal Invitation Line -->
+                <p class="text-center font-serif text-base sm:text-lg text-charcoal/90 max-w-xl mx-auto mb-6 leading-relaxed">
+                    Cordially invite you and your family to grace the joyous occasion of their marriage, which will by the grace of God be solemnised on
+                </p>
+
+                <!-- Highlighted Date Ribbon -->
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="gold-foil-bg p-[1.5px] rounded-2xl shadow-md">
+                        <div class="bg-ivory rounded-[14px] py-3 px-4 flex items-center justify-center gap-4 sm:gap-6 font-cinzel">
+                            <span class="text-sm sm:text-base font-bold tracking-widest text-charcoal">SUNDAY</span>
+                            <span class="h-7 w-[1.5px] bg-gold"></span>
+                            <span class="text-2xl sm:text-3xl font-bold text-gold-dark">09</span>
+                            <span class="h-7 w-[1.5px] bg-gold"></span>
+                            <span class="text-sm sm:text-base font-bold tracking-widest text-charcoal">MAY 2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================================== -->
+                <!-- EVENTS & INTERACTIVE GOOGLE MAPS CARDS                -->
+                <!-- ===================================================== -->
+                <div class="space-y-6 mb-8">
+                    
+                    <!-- Event 1: Holy Mass -->
+                    <div class="bg-white/80 border border-gold/40 rounded-2xl p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-dark shrink-0 mt-1">
+                                    <i class="fa-solid fa-church text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-cinzel text-base sm:text-lg font-bold text-charcoal tracking-wide">HOLY MASS</h4>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-gold text-white text-xs font-semibold">11:00 AM</span>
+                                    </div>
+                                    <p class="font-serif text-lg font-semibold text-charcoal/90 mt-1">
+                                        St. Joseph the Worker Roman Catholic Church
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-charcoal/70">
+                                        Ambalamugal, Ernakulam, Kerala
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons for Church Location -->
+                            <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                                <a href="https://www.google.com/maps/search/?api=1&query=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl gold-foil-bg text-white text-xs font-semibold tracking-wider uppercase shadow hover:opacity-95 transition">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Open Google Maps</span>
+                                </a>
+                                <button onclick="toggleMapEmbed('map-church')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-gold/50 text-gold-dark text-xs font-semibold hover:bg-parchment transition">
+                                    <i class="fa-solid fa-map"></i>
+                                    <span>Preview Map</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Embedded Interactive Map -->
+                        <div id="map-church" class="hidden mt-4 rounded-xl overflow-hidden border border-gold/40 shadow-inner">
+                            <iframe 
+                                title="St. Joseph the Worker Roman Catholic Church, Ambalamugal"
+                                class="w-full h-56 border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=St.+Joseph+the+Worker+Roman+Catholic+Church+Ambalamugal+Ernakulam&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Event 2: Reception & Lunch -->
+                    <div class="bg-white/80 border border-gold/40 rounded-2xl p-5 sm:p-6 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-dark shrink-0 mt-1">
+                                    <i class="fa-solid fa-champagne-glasses text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-cinzel text-base sm:text-lg font-bold text-charcoal tracking-wide">RECEPTION &amp; LUNCH</h4>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-gold text-white text-xs font-semibold">01:00 PM</span>
+                                    </div>
+                                    <p class="font-serif text-lg font-semibold text-charcoal/90 mt-1">
+                                        Community Hall, Karimugal
+                                    </p>
+                                    <p class="text-xs sm:text-sm text-charcoal/70">
+                                        Karimugal, Ernakulam, Kerala
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons for Reception Location -->
+                            <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Community+Hall+Karimugal+Ernakulam" 
+                                   target="_blank" 
+                                   rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl gold-foil-bg text-white text-xs font-semibold tracking-wider uppercase shadow hover:opacity-95 transition">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Open Google Maps</span>
+                                </a>
+                                <button onclick="toggleMapEmbed('map-hall')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-gold/50 text-gold-dark text-xs font-semibold hover:bg-parchment transition">
+                                    <i class="fa-solid fa-map"></i>
+                                    <span>Preview Map</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Embedded Interactive Map -->
+                        <div id="map-hall" class="hidden mt-4 rounded-xl overflow-hidden border border-gold/40 shadow-inner">
+                            <iframe 
+                                title="Community Hall, Karimugal"
+                                class="w-full h-56 border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Community+Hall+Karimugal+Ernakulam&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Quick Action Row: Save to Calendar & Send Wishes -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Naveen+%26+Preethi&dates=20270509T053000Z/20270509T103000Z&details=Holy+Mass+at+11:00+AM+at+St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal.+Reception+%26+Lunch+at+1:00+PM+at+Community+Hall,+Karimugal.&location=St.+Joseph+the+Worker+Roman+Catholic+Church,+Ambalamugal,+Ernakulam"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-parchment border border-gold/50 text-charcoal font-cinzel text-xs font-bold tracking-wider uppercase hover:bg-gold hover:text-white transition shadow-sm">
+                        <i class="fa-regular fa-calendar-plus text-base"></i>
+                        <span>Save Date to Calendar</span>
+                    </a>
+
+                    <button onclick="openWishesModal()" class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-parchment border border-gold/50 text-charcoal font-cinzel text-xs font-bold tracking-wider uppercase hover:bg-gold hover:text-white transition shadow-sm">
+                        <i class="fa-solid fa-envelope-open-text text-base"></i>
+                        <span>Send Wishes &amp; RSVP</span>
+                    </button>
+                </div>
+
+                <!-- Footer: Sharing Happiness & Clickable Contacts -->
+                <div class="border-t border-gold/30 pt-6 text-center">
+                    <p class="font-serif italic text-lg text-charcoal/85 mb-3">
+                        Sharing Happiness: <span class="font-semibold not-italic">Family &amp; Friends</span>
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <!-- Contact 1 -->
+                        <div class="inline-flex items-center bg-parchment border border-gold/40 rounded-full px-3.5 py-1.5 gap-2.5 shadow-sm">
+                            <span class="text-xs sm:text-sm font-semibold text-charcoal">+91 81380 89609</span>
+                            <a href="tel:+918138089609" title="Call" class="w-7 h-7 rounded-full bg-gold text-white flex items-center justify-center text-xs hover:scale-105 transition">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                            <a href="https://wa.me/918138089609?text=Congratulations%20Naveen%20%26%20Preethi!" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xs hover:scale-105 transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+
+                        <!-- Contact 2 -->
+                        <div class="inline-flex items-center bg-parchment border border-gold/40 rounded-full px-3.5 py-1.5 gap-2.5 shadow-sm">
+                            <span class="text-xs sm:text-sm font-semibold text-charcoal">+91 99465 75299</span>
+                            <a href="tel:+919946575299" title="Call" class="w-7 h-7 rounded-full bg-gold text-white flex items-center justify-center text-xs hover:scale-105 transition">
+                                <i class="fa-solid fa-phone"></i>
+                            </a>
+                            <a href="https://wa.me/919946575299?text=Congratulations%20Naveen%20%26%20Preethi!" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-7 h-7 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xs hover:scale-105 transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Back to Front Cover Button -->
+                    <div class="mt-6">
+                        <button onclick="switchView('front')" class="inline-flex items-center gap-2 text-xs font-cinzel font-semibold tracking-widest uppercase text-gold-dark hover:text-charcoal transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Front Cover</span>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Wishes & RSVP Modal -->
+    <div id="wishes-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="parchment-card double-gold-frame rounded-2xl max-w-md w-full p-6 sm:p-8 relative">
+            <button onclick="closeWishesModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-parchment border border-gold/40 text-charcoal flex items-center justify-center hover:bg-gold hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-script text-4xl gold-foil-text text-center mb-1">Blessings &amp; RSVP</h3>
+            <p class="text-center font-serif text-sm text-charcoal/80 mb-5">Leave a warm wish for Naveen &amp; Preethi</p>
+
+            <form onsubmit="submitWishes(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-charcoal mb-1">Your Name</label>
+                    <input type="text" id="guest-name" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-charcoal mb-1">Will you attend?</label>
+                    <select id="guest-attend" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-gold">
+                        <option value="Joyfully Attending">Joyfully Attending 🎉</option>
+                        <option value="Sending Blessings from Afar">Sending Blessings from Afar 🙏</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-cinzel font-semibold uppercase tracking-wider text-charcoal mb-1">Your Message</label>
+                    <textarea id="guest-msg" rows="3" placeholder="Wishing you both a lifetime of love and happiness..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/40 text-sm focus:outline-none focus:border-gold"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl gold-foil-bg text-white font-cinzel text-xs font-bold tracking-widest uppercase shadow-md hover:opacity-95 transition">
+                    Send via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-ivory px-5 py-2.5 rounded-full text-xs font-medium shadow-xl border border-gold/50">
+        Link copied to clipboard!
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. OPEN INVITATION & SYNTHESIZED CHIME
+        // ==========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+
+        function playGentleChimeNote(freq, duration = 1.2) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function startAmbientChimes() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                // Canon in D inspired gentle harp/chime notes
+                const notes = [587.33, 440.00, 493.88, 369.99, 392.00, 293.66, 392.00, 440.00];
+                let idx = 0;
+                playGentleChimeNote(notes[idx]);
+                melodyInterval = setInterval(() => {
+                    idx = (idx + 1) % notes.length;
+                    playGentleChimeNote(notes[idx]);
+                }, 1400);
+                isPlaying = true;
+                document.getElementById('music-icon').className = 'fa-solid fa-volume-high text-sm';
+            } catch (e) {
+                console.log('Audio initialization skipped:', e);
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                clearInterval(melodyInterval);
+                isPlaying = false;
+                document.getElementById('music-icon').className = 'fa-solid fa-volume-xmark text-sm';
+            } else {
+                startAmbientChimes();
+            }
+        }
+
+        function openInvitation() {
+            const overlay = document.getElementById('envelope-overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 700);
+            startAmbientChimes();
+        }
+
+        // ==========================================
+        // 2. PAGE VIEW SWITCHER (FRONT / DETAILS / SPREAD)
+        // ==========================================
+        function switchView(mode) {
+            const front = document.getElementById('page-front');
+            const details = document.getElementById('page-details');
+            const spread = document.getElementById('cards-spread');
+
+            const btnFront = document.getElementById('btn-front');
+            const btnDetails = document.getElementById('btn-details');
+            const btnAll = document.getElementById('btn-all');
+
+            // Reset button styles
+            [btnFront, btnDetails, btnAll].forEach(btn => {
+                if (!btn) return;
+                btn.classList.remove('bg-gold', 'text-white', 'shadow');
+                btn.classList.add('text-gold-dark', 'hover:bg-parchment');
+            });
+
+            if (mode === 'front') {
+                spread.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-8 items-stretch';
+                front.classList.remove('page-hidden');
+                front.classList.add('page-active');
+                details.classList.remove('page-active');
+                details.classList.add('page-hidden');
+
+                btnFront.classList.add('bg-gold', 'text-white', 'shadow');
+                btnFront.classList.remove('text-gold-dark', 'hover:bg-parchment');
+            } else if (mode === 'details') {
+                spread.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-8 items-stretch';
+                details.classList.remove('page-hidden');
+                details.classList.add('page-active');
+                front.classList.remove('page-active');
+                front.classList.add('page-hidden');
+
+                btnDetails.classList.add('bg-gold', 'text-white', 'shadow');
+                btnDetails.classList.remove('text-gold-dark', 'hover:bg-parchment');
+            } else if (mode === 'all') {
+                spread.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch';
+                front.classList.remove('page-hidden');
+                front.classList.add('page-active');
+                details.classList.remove('page-hidden');
+                details.classList.add('page-active');
+
+                btnAll.classList.add('bg-gold', 'text-white', 'shadow');
+                btnAll.classList.remove('text-gold-dark', 'hover:bg-parchment');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Default to max-w-2xl centered card on load
+        document.getElementById('cards-spread').className = 'grid grid-cols-1 max-w-2xl mx-auto gap-8 items-stretch';
+
+        // ==========================================
+        // 3. LIVE COUNTDOWN TO MAY 9, 2027 11:00 AM IST
+        // ==========================================
+        const weddingDate = new Date('2027-05-09T11:00:00+05:30').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('cd-days').innerText = '00';
+                document.getElementById('cd-hours').innerText = '00';
+                document.getElementById('cd-mins').innerText = '00';
+                document.getElementById('cd-secs').innerText = '00';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ==========================================
+        // 4. INTERACTIVE MAPS, PHOTO UPLOAD & WISHES
+        // ==========================================
+        function toggleMapEmbed(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function previewCouplePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('couple-photo').src = e.target.result;
+                showToast('Couple photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openWishesModal() {
+            const modal = document.getElementById('wishes-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWishesModal() {
+            const modal = document.getElementById('wishes-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitWishes(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const attend = document.getElementById('guest-attend').value;
+            const msg = document.getElementById('guest-msg').value.trim();
+
+            const text = `💍 *Wedding Wishes for Naveen & Preethi* 💍%0A%0A*From:* ${encodeURIComponent(name)}%0A*RSVP:* ${encodeURIComponent(attend)}%0A*Message:* ${encodeURIComponent(msg || 'Heartfelt congratulations on your wedding!')}`;
+            window.open(`https://wa.me/918138089609?text=${text}`, '_blank');
+            closeWishesModal();
+        }
+
+        function shareInvitation() {
+            const shareText = "Wedding Invitation: Naveen N. J. & R. Preethi Vinitha — Sunday, 9th May 2027. Holy Mass at 11:00 AM (St. Joseph the Worker Church, Ambalamugal) & Reception at 1:00 PM (Community Hall, Karimugal).";
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Naveen & Preethi Wedding Invitation',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                const dummy = document.createElement('textarea');
+                document.body.appendChild(dummy);
+                dummy.value = shareText;
+                dummy.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummy);
+                showToast('Invitation details copied to clipboard!');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            toast.innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ==========================================
+        // 5. FLOATING GOLDEN & BLUSH PETALS ANIMATION
+        // ==========================================
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                this.size = Math.random() * 6 + 4;
+                this.speedY = Math.random() * 0.9 + 0.4;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.03;
+                this.color = Math.random() > 0.45 ? 'rgba(223, 195, 136, 0.45)' : 'rgba(232, 197, 190, 0.45)';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.3;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 28; i++) {
+            petals.push(new Petal());
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        window.onload = function() {
+            animatePetals();
+        };
+    </script>
+</body>
+</html>
