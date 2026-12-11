@@ -195,16 +195,14 @@
         </div>
     </div>
 
-    <!-- Floating Top Controls (Music & Share) -->
-    <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
-        <button id="music-toggle" onclick="toggleMusic()" title="Toggle Wedding Chime Melody" class="w-10 h-10 rounded-full bg-ivory/90 backdrop-blur border border-gold/40 text-gold-dark shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition">
-            <i id="music-icon" class="fa-solid fa-volume-xmark text-sm"></i>
-        </button>
-        <button onclick="shareInvitation()" title="Share Invitation" class="px-3.5 h-10 rounded-full bg-ivory/90 backdrop-blur border border-gold/40 text-gold-dark shadow-md flex items-center gap-2 text-xs font-medium hover:bg-gold hover:text-white transition">
-            <i class="fa-solid fa-share-nodes"></i>
-            <span class="hidden sm:inline">Share</span>
+        <!-- Bottom Right Speaker Control (No Share Button) -->
+    <div class="fixed bottom-5 right-4 z-30">
+        <button id="music-toggle" onclick="toggleMusic()" title="Toggle Wedding Chime Melody" class="w-10 h-10 rounded-full bg-ivory/95 backdrop-blur border border-gold/40 text-gold-dark shadow-md flex items-center justify-center hover:bg-gold hover:text-white transition">
+            <i id="music-icon" class="fa-solid fa-volume-high text-sm"></i>
         </button>
     </div>
+
+    
 
     <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 pb-28">
